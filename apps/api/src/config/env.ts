@@ -14,6 +14,10 @@ const env = {
 
   dbPath: path.resolve(process.env.DB_PATH ?? './data/workforce.db'),
 
+  // Demo data for a public demo site: 'seed' adds it at startup, 'remove'
+  // deletes it, unset does nothing. See src/db/demo-data.ts.
+  demoData: process.env.DEMO_DATA ?? '',
+
   rateLimit: {
     windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS ?? '60000', 10),
     max: parseInt(process.env.RATE_LIMIT_MAX ?? '100', 10),
