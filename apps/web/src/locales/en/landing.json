@@ -3,15 +3,14 @@
     "name": "Lab Workforce",
     "tagline": "Workforce Competency Assessment Tool"
   },
-  "nav": {
-    "overview": "Overview",
-    "capabilities": "Capabilities",
+  "nav": {
     "docs": "Docs",
+    "tool": "Tool",
+    "github": "GitHub",
     "developers": "Developer guide",
     "overviewPdf": "Overview PDF",
     "home": "Home"
-  },
-  "access": "Access the tool",
+  },
   "openApp": "Open the app",
   "website": "Website",
   "backToWebsite": "Back to the website",

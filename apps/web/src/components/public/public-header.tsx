@@ -1,15 +1,16 @@
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Github } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/mode-toggle";
-import { useAuthStore } from "@/store/auth";
 import { BrandMark } from "@/components/brand-mark";
 import { publicPaths } from "./public-paths";
 
+const GITHUB_URL = "https://github.com/APHL-Global-Health/workforce-competency";
+
+/** Website header, laid out like OpenLDR's: brand on the left; Docs, Tool, GitHub and theme on the right. */
 export function PublicHeader() {
   const { t } = useTranslation("landing");
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const navLink = "text-muted-foreground transition-colors hover:text-foreground";
 
   return (
@@ -19,26 +20,27 @@ export function PublicHeader() {
           <BrandMark />
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-4 text-sm whitespace-nowrap">
-          <Link to={{ pathname: publicPaths.home, hash: "#overview" }} className={navLink}>
-            {t("nav.overview")}
-          </Link>
-          <Link to={{ pathname: publicPaths.home, hash: "#capabilities" }} className={navLink}>
-            {t("nav.capabilities")}
-          </Link>
+        <nav className="ml-auto flex items-center gap-5 text-sm whitespace-nowrap">
           <Link to={publicPaths.docs} className={navLink}>
             {t("nav.docs")}
           </Link>
+          {/* /wca/ shows the login form when signed out and the app when signed in. */}
+          <Link to={publicPaths.app} className={navLink}>
+            {t("nav.tool")}
+          </Link>
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={t("nav.github")}
+            title={t("nav.github")}
+            className={navLink}
+          >
+            <Github className="h-5 w-5" />
+          </a>
+          {/* Bare icon, like the links: undo the outline button's border and fills (dark: ones too). */}
+          <ModeToggle className="mr-0 border-0 bg-transparent shadow-none text-muted-foreground hover:bg-transparent hover:text-foreground dark:border-0 dark:bg-transparent dark:hover:bg-transparent" />
         </nav>
-
-        {/* Theme toggle sits first in the right-hand group so it keeps its place at every width. */}
-        <div className="ml-auto flex items-center gap-2">
-          <ModeToggle />
-          <Button asChild size="sm">
-            {/* Always /wca/: signed out it shows the login form there, signed in the app. */}
-            <Link to={publicPaths.app}>{isAuthenticated ? t("openApp") : t("access")}</Link>
-          </Button>
-        </div>
       </div>
     </header>
   );
