@@ -15,8 +15,10 @@ export function UserAuthPage() {
   const useLogin = (l: DemoLogin) => setPrefill({ login: l.username, password: l.password });
 
   return (
-    <div className="container relative h-screen w-full overflow-y-auto lg:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
-      {/* The page scrolls itself (the body does not), so a short window never cuts the form off. */}
+    // The page scrolls itself (the body does not), so a short window never cuts the form off.
+    // The scroller is full width so its scrollbar sits at the window edge.
+    <div className="h-screen w-full overflow-y-auto">
+    <div className="container relative min-h-screen w-full lg:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
       {/* Stays in view while the form side scrolls. */}
       <div className="relative hidden flex-col items-center justify-center overflow-hidden border-r bg-muted p-10 lg:sticky lg:top-0 lg:flex lg:h-screen">
         <div className="absolute w-full h-full  top-0 left-0  bg-white">
@@ -56,6 +58,7 @@ export function UserAuthPage() {
           <LanguageSwitcher />
         </div> */}
       </div>
+    </div>
     </div>
   );
 }
