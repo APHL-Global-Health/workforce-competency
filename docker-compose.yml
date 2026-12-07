@@ -19,6 +19,7 @@ services:
       SESSION_COOKIE_SECURE: ${SESSION_COOKIE_SECURE:-false}
       RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
       RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-100}
+      PASSWORD_LOCKED_USERS: ${PASSWORD_LOCKED_USERS:-}
       # Trust the first proxy hop (nginx) so X-Forwarded-* headers are honoured.
       TRUST_PROXY: "1"
     volumes:

@@ -35,6 +35,15 @@ const env = {
   // 0 disables `trust proxy`. Feeds into Express's X-Forwarded-* handling
   // and express-rate-limit's client IP resolution.
   trustProxy: parseInt(process.env.TRUST_PROXY ?? '0', 10),
+
+  // Usernames whose password can't be changed by the user (e.g. shared demo
+  // logins), comma-separated, matched case-insensitively. Empty by default.
+  passwordLockedUsers: new Set(
+    (process.env.PASSWORD_LOCKED_USERS ?? '')
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean),
+  ),
 } as const;
 
 export default env;

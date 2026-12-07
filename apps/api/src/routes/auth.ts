@@ -5,6 +5,7 @@ import { requireAuth } from '../middleware/auth';
 import { strictLimiter } from '../middleware/rateLimiter';
 import { createError } from '../middleware/errorHandler';
 import { withRegions } from '../lib/org';
+import env from '../config/env';
 
 interface UserRow extends Record<string, unknown> {
   id: number;
@@ -18,6 +19,11 @@ interface UserRow extends Record<string, unknown> {
   is_enabled: number;
   national_id: string;
   id_type: string;
+}
+
+/** Listed in PASSWORD_LOCKED_USERS: shared logins (e.g. a public demo) whose password stays fixed. */
+function isPasswordLocked(user: UserRow): boolean {
+  return env.passwordLockedUsers.has(user.user_name.toLowerCase());
 }
 
 /** Strip sensitive fields before sending to the client. */
@@ -58,7 +64,9 @@ router.post(
         return next(createError('Invalid credentials', 401));
       }
 
-      const requirePasswordChange = Boolean(user.is_first_login);
+      // A locked account can't change its password, so it's never asked to
+      // (e.g. after an admin reset, it keeps the temporary password).
+      const requirePasswordChange = Boolean(user.is_first_login) && !isPasswordLocked(user);
 
       // Regenerate session to prevent session fixation.
       req.session.regenerate((err) => {
@@ -114,6 +122,11 @@ router.post(
   requireAuth,
   async (req: Request, res: Response, next: NextFunction) => {
     try {
+      const [self] = query<UserRow>('SELECT * FROM users WHERE id = ?', [req.session.userId!]);
+      if (self && isPasswordLocked(self)) {
+        return next(createError('Password changes are disabled for this account', 403));
+      }
+
       const { current_password, new_password } = req.body as {
         current_password?: string;
         new_password?: string;
