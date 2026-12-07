@@ -5,9 +5,7 @@ import {
   ArrowRight,
   Check,
   CheckSquare,
-  Copy,
   Download,
-  ExternalLink,
   // Globe, (Multilingual card hidden)
   LayoutGrid,
   LineChart,
@@ -17,7 +15,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useOrgLabels } from "@/store/config";
-import { DEMO, publicPaths } from "@/components/public/public-paths";
+import { publicPaths } from "@/components/public/public-paths";
 
 // Public landing page for signed-out visitors (plans/2026-12-04-landing-page.md, layout from mockup A).
 
@@ -74,45 +72,15 @@ function IconTile({ children }: { children: React.ReactNode }) {
 const card = "rounded-xl border border-border bg-card p-5.5";
 const wrap = "mx-auto max-w-[1160px] px-6";
 
-function CopyField({ label, value }: { label: string; value: string }) {
-  const { t } = useTranslation("landing");
-  const [copied, setCopied] = React.useState(false);
-  async function copy() {
-    await navigator.clipboard.writeText(value);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  }
-  return (
-    <div className="flex items-center gap-3 rounded-md border border-border bg-background px-3 py-1.5">
-      <span className="w-20 text-xs text-muted-foreground">{label}</span>
-      <code className="flex-1 font-mono text-sm">{value}</code>
-      <Button type="button" variant="ghost" size="icon-sm" onClick={copy} aria-label={`${t("cta.try.copy")} ${label}`}>
-        {copied ? <Check className="text-primary" /> : <Copy />}
-      </Button>
-    </div>
-  );
-}
-
 function TryItPanel() {
   const { t } = useTranslation("landing");
-  const [open, setOpen] = React.useState(false);
   return (
     <div>
       <h3 className="text-xl font-semibold">{t("cta.try.title")}</h3>
       <p className="mb-4.5 mt-2 text-muted-foreground">{t("cta.try.body")}</p>
-      {!open ? (
-        <Button onClick={() => setOpen(true)}>{t("cta.try.reveal")}</Button>
-      ) : (
-        <div className="grid max-w-sm gap-2">
-          <CopyField label={t("cta.try.username")} value={DEMO.username} />
-          <CopyField label={t("cta.try.password")} value={DEMO.password} />
-          <Button asChild className="mt-2 w-fit">
-            <a href={DEMO.url} target="_blank" rel="noopener noreferrer">
-              {t("cta.try.open")} <ExternalLink />
-            </a>
-          </Button>
-        </div>
-      )}
+      <Button asChild>
+        <Link to={publicPaths.login}>{t("cta.try.button")}</Link>
+      </Button>
     </div>
   );
 }
@@ -182,7 +150,7 @@ export default function PublicHomePage() {
           {(
             [
               ["15", t("stats.domains")],
-              ["117", t("stats.competencies")],
+              ["122", t("stats.competencies")],
               ["511", t("stats.subCompetencies")],
               // Languages hidden while the app is English-only (see src/i18n/config.ts).
               // ["3", t("stats.languages")],

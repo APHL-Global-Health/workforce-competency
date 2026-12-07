@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { UserAuthForm } from "./user-auth-form";
+import { Squares } from "@/components/squares-background";
 import { useMultiNamespaceTranslation } from "@/i18n/hooks";
 // import { LanguageSwitcher } from "@/components/language-switcher";
 import { publicPaths } from "@/components/public/public-paths";
+import { DemoLogins } from "@/components/public/demo-logins";
 
 export function UserAuthPage() {
   const { t } = useMultiNamespaceTranslation(["common", "app", "landing"]);
@@ -11,12 +13,15 @@ export function UserAuthPage() {
   return (
     <div className="container min-h-[calc(100vh)] max-h-[calc(100vh)] relative w-full h-full flex-col justify-center md:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
       <div className="relative hidden h-full justify-center items-center flex-col bg-muted overflow-hidden p-10 border-r lg:flex">
-        {/* NPHL headquarters (Block A); EXIF stripped. */}
-        <img
-          src={publicPaths.asset("nphl-hq.jpg")}
-          alt=""
-          className="absolute inset-0 h-full w-full object-cover"
-        />
+        <div className="absolute w-full h-full  top-0 left-0  bg-white">
+          <Squares
+            direction="diagonal"
+            speed={0.5}
+            squareSize={40}
+            borderColor="#333"
+            hoverFillColor="#222"
+          />
+        </div>
       </div>
       <div className="items-center flex h-full w-full max-w-lg mx-auto flex-col space-y-6 sm:px-8">
         <Link
@@ -33,6 +38,7 @@ export function UserAuthPage() {
             </h1>
           </div>
           <UserAuthForm />
+          <DemoLogins />
         </div>
         {/* Language switcher hidden while the app is English-only (see src/i18n/config.ts).
         <div className="flex min-h-13 max-h-13 w-full items-center justify-center px-2 py-2">

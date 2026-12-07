@@ -3,20 +3,18 @@ import { useTranslation } from "react-i18next";
 
 import { publicPaths } from "./public-paths";
 
-const CONTACT_EMAIL = "hewan.moges@aphl.org";
+const CONTACT_EMAIL = "globalhealth.informatics@aphl.org";
 
 export function PublicFooter() {
   const { t } = useTranslation("landing");
-  // Logos have transparent backgrounds built for white: give them a white tile in dark mode.
+  // The logo has a transparent background built for white: give it a white tile in dark mode.
   const logo = "h-11 w-auto object-contain dark:rounded-md dark:bg-white dark:px-2 dark:py-1";
 
   return (
     <footer className="mt-20 border-t border-border py-10 text-[13px]">
       <div className="mx-auto max-w-[1160px] px-6">
         <div className="flex flex-wrap items-center gap-7">
-          <img src={publicPaths.asset("logo-moh.png")} alt={t("footer.logos.moh")} className={logo} />
           <img src={publicPaths.asset("logo-aphl.png")} alt={t("footer.logos.aphl")} className={logo} />
-          <img src={publicPaths.asset("logo-cdc.png")} alt={t("footer.logos.cdc")} className={logo} />
         </div>
         <div className="mt-6 grid gap-10 md:grid-cols-[1.4fr_1fr]">
           <div>

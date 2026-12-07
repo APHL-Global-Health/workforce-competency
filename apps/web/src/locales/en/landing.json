@@ -11,12 +11,7 @@
     "overviewPdf": "Overview PDF",
     "home": "Home"
   },
-  "signin": {
-    "username": "Username",
-    "password": "Password",
-    "submit": "Sign in",
-    "failed": "Sign-in failed"
-  },
+  "access": "Access the tool",
   "theme": "Switch theme",
   "hero": {
     "eyebrow": "Laboratory workforce competencies",
@@ -121,26 +116,28 @@
   "cta": {
     "try": {
       "title": "Try out the tool",
-      "body": "Explore a sandbox deployment as a facility admin. Data there is for testing only.",
-      "reveal": "Try it",
-      "username": "Username",
-      "password": "Password",
-      "copy": "Copy",
-      "copied": "Copied",
-      "open": "Open the demo"
+      "body": "Sign in with one of the demo logins listed on the sign-in page. Data there is for testing only.",
+      "button": "Try the tool"
     },
     "setup": {
       "title": "Setting it up for your country?",
       "body": "The docs cover setup, roles, reviews and reports, plus a developer guide for installation."
     }
   },
+  "demo": {
+    "title": "Demo logins",
+    "body": "This is a demo deployment: use any of these accounts. Data here is for testing only.",
+    "roles": {
+      "admin": "Administrator: setup, users, reviews and all reports",
+      "staff": "Staff: take assessments, see your own report",
+      "monitor": "Monitor: summary reports for the assigned region"
+    }
+  },
   "footer": {
     "ack": "This project was 100% funded with federal funds, supported by Cooperative Agreement #NU2HGH000080 from the US Centers for Disease Control and Prevention (CDC). Its contents are solely the responsibility of the authors and do not necessarily represent the official views of CDC.",
-    "contact": "Questions? Contact Hewan Moges, informatics specialist, Global Health, APHL",
+    "contact": "Questions? Contact APHL Global Health",
     "logos": {
-      "moh": "Ministry of Health, Kenya",
-      "aphl": "APHL",
-      "cdc": "US Centers for Disease Control and Prevention"
+      "aphl": "APHL"
     }
   }
 }

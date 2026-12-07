@@ -23,10 +23,3 @@ export function isPublicPath(pathname: string): boolean {
 export function isPublicHome(pathname: string): boolean {
   return (pathname.endsWith("/") ? pathname : `${pathname}/`) === BASE;
 }
-
-/** Sandbox account shown by the landing page's "Try it" button. Placeholders until the real one is supplied. */
-export const DEMO = {
-  url: "https://labworkforce.online/",
-  username: "labuser",
-  password: "labpw",
-};
