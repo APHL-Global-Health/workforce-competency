@@ -7,7 +7,6 @@ import { useMultiNamespaceTranslation } from "@/i18n/hooks";
 // import { LanguageSwitcher } from "@/components/language-switcher";
 import { publicPaths } from "@/components/public/public-paths";
 import { DemoLogins, type DemoLogin } from "@/components/public/demo-logins";
-import { BrandMark } from "@/components/brand-mark";
 
 export function UserAuthPage() {
   const { t } = useMultiNamespaceTranslation(["common", "app", "landing"]);
@@ -32,8 +31,8 @@ export function UserAuthPage() {
       </div>
       <div className="items-center justify-center flex min-h-screen h-full w-full max-w-lg mx-auto flex-col space-y-6 px-6 sm:px-8">
         <div className="lg:p-8 flex flex-1 mx-auto w-full flex-col justify-center space-y-6 sm:w-87.5">
-          {/* Says which product you are signing in to (name + what it is). */}
-          <BrandMark tagline className="text-center text-lg" />
+          {/* Says which product you are signing in to. */}
+          <p className="text-center text-lg text-muted-foreground sm:whitespace-nowrap">{t("common:app.name")}</p>
           <div className="flex flex-col space-y-2 text-center">
             <h1 className="text-2xl font-semibold tracking-tight">
               {t("app:authentication.welcome")}
