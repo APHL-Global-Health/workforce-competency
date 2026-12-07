@@ -74,6 +74,18 @@ Main variables in the root `.env` (all documented in `.env.docker.example`):
 
 The database lives in the `api_data` Docker volume, so it survives rebuilds.
 
+### Demo deployments
+
+For a demo or a presentation you can let visitors sign in without accounts of their own. The login page then shows the demo logins under the form; on any other install it is a normal login page.
+
+| Variable | Purpose |
+|---|---|
+| `DEMO_ADMIN_USERNAME`, `DEMO_ADMIN_PASSWORD` | A shared admin login. With both set, startup creates this admin (or puts it back if it was changed), and it is listed on the Users page. Its password can't be changed or reset, and it can't be edited, demoted or disabled, so one visitor can't lock the others out. |
+| `DEMO_DATA` | `seed` adds a sample Test Region with staff, assessments and two more demo logins (`staff` and `monitor`); `remove` deletes all of it again. |
+| `PASSWORD_LOCKED_USERS` | Other usernames whose password can't be changed, e.g. `staff,monitor` with `DEMO_DATA=seed`. |
+
+Anyone who can see the login page gets full admin rights with the demo admin, so never set it on an install with real data. To end the demo, empty the variables and restart: the logins disappear from the login page and the account becomes an ordinary user that you can disable.
+
 ## First sign-in
 
 The first time the API starts on an empty database it creates an administrator account. Its username and initial password are defined in `apps/api/src/db/seed.ts`. Sign in with it, set your own password when prompted, and then:

@@ -34,6 +34,7 @@ export function UserAuthPage() {
             </h1>
           </div>
           <UserAuthForm />
+          <DemoLogins />
           {/* Quiet way back to the public website, centred in the form column. */}
           <Link
             to={publicPaths.home}
@@ -42,7 +43,6 @@ export function UserAuthPage() {
             <ArrowLeft className="h-3.5 w-3.5" />
             {t("landing:backToWebsite")}
           </Link>
-          <DemoLogins />
         </div>
         {/* Language switcher hidden while the app is English-only (see src/i18n/config.ts).
         <div className="flex min-h-13 max-h-13 w-full items-center justify-center px-2 py-2">

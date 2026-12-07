@@ -48,6 +48,15 @@ const env = {
       .map((s) => s.trim().toLowerCase())
       .filter(Boolean),
   ),
+
+  // A shared admin login for demos and presentations, shown on the login
+  // page. Both must be set to enable it; empty by default. The account is
+  // created (or repaired) at startup and protected from changes; see
+  // src/lib/demo-admin.ts.
+  demoAdmin: {
+    username: (process.env.DEMO_ADMIN_USERNAME ?? '').trim(),
+    password: process.env.DEMO_ADMIN_PASSWORD ?? '',
+  },
 } as const;
 
 export default env;

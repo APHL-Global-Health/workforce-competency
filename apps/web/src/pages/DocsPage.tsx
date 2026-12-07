@@ -133,13 +133,19 @@ function DocsPage({ variant = "app" }: { variant?: "public" | "app" }) {
   function pickSection(slug: string) {
     setActiveSlug(slug);
     setSearchParams({ section: slug }, { replace: true });
+    // On the website the page itself scrolls, so start the new section at the top.
+    if (!inApp) window.scrollTo({ top: 0 });
   }
 
   const body = (
-      <div className={`flex w-full ${inApp ? "h-[calc(100vh-26px-56px)]" : "h-[calc(100vh-61px)]"}`}>
+      // In the app the docs fill a fixed-height panel and scroll inside it. On the website they
+      // flow with the page (one scrollbar, footer at the end) and the contents list stays pinned.
+      <div className={`flex w-full ${inApp ? "h-[calc(100vh-26px-56px)]" : ""}`}>
         {/* ── Left: Table of Contents (collapsible) ────────────── */}
         <div
           className={`shrink-0 overflow-y-auto border-r border-border transition-[width] duration-200 ease-in-out ${
+            inApp ? "" : "sticky top-[61px] self-start h-[calc(100vh-61px)]"
+          } ${
             sidebarCollapsed ? "w-10" : "w-64"
           }`}
         >
@@ -187,7 +193,7 @@ function DocsPage({ variant = "app" }: { variant?: "public" | "app" }) {
         </div>
 
         {/* ── Right: Content ───────────────────────────────────── */}
-        <div className="w-full flex-1 overflow-y-auto p-6">
+        <div className={`w-full flex-1 p-6 ${inApp ? "overflow-y-auto" : "min-w-0"}`}>
           {activeSection ? (
             // `mx-auto` keeps the reading column at a comfortable width
             // but centers it in the available space — otherwise collapsing
