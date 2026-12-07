@@ -48,7 +48,7 @@ function ErrorPage() {
                 className="h-6 object-cover object-left logo"
               />
             </div>
-            <div className="ml-2 mt-0.5">Workforce Competency Assessment</div>
+            <div className="ml-2 mt-0.5">WCA</div>
           </div>
 
           {/* Icon */}

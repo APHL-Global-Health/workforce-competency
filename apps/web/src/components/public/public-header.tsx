@@ -17,8 +17,7 @@ export function PublicHeader() {
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-15 max-w-[1160px] items-center gap-6 px-6">
         <Link to={publicPaths.home} aria-label={t("brand.name")}>
-          {/* Phones: logo only, so the long name and the four menu items fit. */}
-          <BrandMark nameClassName="hidden sm:inline" />
+          <BrandMark />
         </Link>
 
         <nav className="ml-auto flex items-center gap-5 text-sm whitespace-nowrap">

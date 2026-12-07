@@ -1,7 +1,6 @@
 {
   "brand": {
-    "name": "Workforce Competency Assessment",
-    "tagline": "For laboratory workforces"
+    "name": "Workforce Competency Assessment"
   },
   "nav": {
     "docs": "Docs",
@@ -128,6 +127,7 @@
   },
   "demo": {
     "title": "Demo logins",
+    "use": "Use",
     "body": "This is a demo deployment: use any of these accounts. Data here is for testing only.",
     "roles": {
       "admin": "Administrator: setup, users, reviews and all reports",

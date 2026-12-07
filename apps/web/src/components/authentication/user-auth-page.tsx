@@ -1,15 +1,19 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { UserAuthForm } from "./user-auth-form";
+import { UserAuthForm, type AuthPrefill } from "./user-auth-form";
 import { Squares } from "@/components/squares-background";
 import { useMultiNamespaceTranslation } from "@/i18n/hooks";
 // import { LanguageSwitcher } from "@/components/language-switcher";
 import { publicPaths } from "@/components/public/public-paths";
-import { DemoLogins } from "@/components/public/demo-logins";
+import { DemoLogins, type DemoLogin } from "@/components/public/demo-logins";
 import { BrandMark } from "@/components/brand-mark";
 
 export function UserAuthPage() {
   const { t } = useMultiNamespaceTranslation(["common", "app", "landing"]);
+  // "Use" on a demo login fills the form; a new object each time so it can refill.
+  const [prefill, setPrefill] = useState<AuthPrefill | null>(null);
+  const useLogin = (l: DemoLogin) => setPrefill({ login: l.username, password: l.password });
 
   return (
     <div className="container min-h-[calc(100vh)] max-h-[calc(100vh)] relative w-full h-full flex-col justify-center md:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
@@ -23,8 +27,10 @@ export function UserAuthPage() {
             hoverFillColor="#222"
           />
         </div>
+        {/* Large screens: demo logins on a frosted card over the squares, away from the form. */}
+        <DemoLogins variant="card" onUse={useLogin} className="relative z-10" />
       </div>
-      <div className="items-center justify-center flex min-h-screen h-full w-full max-w-lg mx-auto flex-col space-y-6 sm:px-8">
+      <div className="items-center justify-center flex min-h-screen h-full w-full max-w-lg mx-auto flex-col space-y-6 px-6 sm:px-8">
         <div className="lg:p-8 flex flex-1 mx-auto w-full flex-col justify-center space-y-6 sm:w-87.5">
           {/* Says which product you are signing in to (name + what it is). */}
           <BrandMark tagline className="text-center text-lg" />
@@ -33,8 +39,9 @@ export function UserAuthPage() {
               {t("app:authentication.welcome")}
             </h1>
           </div>
-          <UserAuthForm />
-          <DemoLogins />
+          <UserAuthForm prefill={prefill} />
+          {/* Phones and tablets: a closed "Demo logins" section under the button. */}
+          <DemoLogins variant="compact" onUse={useLogin} className="lg:hidden" />
           {/* Quiet way back to the public website, centred in the form column. */}
           <Link
             to={publicPaths.home}

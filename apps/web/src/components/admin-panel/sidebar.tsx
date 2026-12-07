@@ -30,7 +30,7 @@ export function Sidebar() {
           <div
             className={cn(
               "flex h-12 items-center ",
-              isOpen ? "mx-4" : "justify-center",
+              isOpen ? "mx-8" : "justify-center",
             )}
           >
             {isOpen ? (
@@ -42,8 +42,7 @@ export function Sidebar() {
                     className="h-6 object-cover object-left logo"
                   />
                 </div>
-                {/* Long product name: smaller and on one line, clear of the collapse button at the sidebar edge. */}
-                <div className="ml-2 mt-0.5 text-[13px] font-medium whitespace-nowrap">Workforce Competency Assessment</div>
+                <div className="ml-5 mt-0.5">WCA</div>
               </div>
             ) : (
               <div className="w-5.5 overflow-hidden">
