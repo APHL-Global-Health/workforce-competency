@@ -1,6 +1,6 @@
 {
   "brand": {
-    "name": "Lab Workforce",
+    "name": "Laboratory Competency",
     "tagline": "Workforce Competency Assessment Tool"
   },
   "nav": {
@@ -17,7 +17,7 @@
   "theme": "Switch theme",
   "hero": {
     "eyebrow": "Workforce Competency Assessment Tool",
-    "title": "Lab Workforce",
+    "title": "Laboratory Competency",
     "lede": "Find the gaps in your laboratory workforce's knowledge, skills and abilities, and plan the training that closes them, from a single facility up to the whole country.",
     "readDocs": "Read the docs",
     "downloadPdf": "Download the overview (PDF)"

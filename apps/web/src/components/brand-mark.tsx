@@ -4,7 +4,7 @@ import logoImage from "@/assets/OpenODRv2Logo.png";
 import { cn } from "@/lib/utils";
 
 /**
- * Product name with its logo: "Lab Workforce", optionally with the tagline
+ * Product name with its logo: "Laboratory Competency", optionally with the tagline
  * "Workforce Competency Assessment Tool" underneath. Used on the website
  * header and the login form so both say which product you are in.
  */

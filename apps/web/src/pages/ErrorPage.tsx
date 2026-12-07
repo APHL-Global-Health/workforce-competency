@@ -44,11 +44,11 @@ function ErrorPage() {
             <div className="w-5.5 overflow-hidden">
               <img
                 src={logoImage}
-                alt="Lab Workforce"
+                alt="Laboratory Competency"
                 className="h-6 object-cover object-left logo"
               />
             </div>
-            <div className="ml-2 mt-0.5">Lab Workforce</div>
+            <div className="ml-2 mt-0.5">Laboratory Competency</div>
           </div>
 
           {/* Icon */}

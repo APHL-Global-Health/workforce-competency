@@ -31,7 +31,7 @@ export function SheetMenu() {
                 className="h-6 object-cover object-left"
               />
             </div>
-            <div className="ml-5 mt-0.5">Lab Workforce</div>
+            <div className="ml-5 mt-0.5">Laboratory Competency</div>
           </div>
         </SheetHeader>
         {/* `flex-1 min-h-0` — claim the remaining vertical space after the
