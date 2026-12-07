@@ -14,7 +14,6 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { useOrgLabels } from "@/store/config";
 import { publicPaths } from "@/components/public/public-paths";
 
 // Public landing page for signed-out visitors (plans/2026-12-04-landing-page.md, layout from mockup A).
@@ -88,13 +87,6 @@ function TryItPanel() {
 export default function PublicHomePage() {
   const { t } = useTranslation("landing");
   const { hash } = useLocation();
-  const { region, district } = useOrgLabels();
-  const lv = {
-    level1_lc: region.lower,
-    level1s_lc: region.lowerMany,
-    level2_lc: district.lower,
-    level2s_lc: district.lowerMany,
-  };
   const [gallery, setGallery] = React.useState<ShotKey>("survey");
 
   // Header links point at /#overview etc.: scroll there after navigation.
@@ -167,7 +159,7 @@ export default function PublicHomePage() {
       {/* About + how it works */}
       <section id="overview" className={cn(wrap, "scroll-mt-20 pt-22")}>
         <SectionHead eyebrow={t("about.eyebrow")} title={t("about.title")}>
-          {t("about.body", lv)}
+          {t("about.body")}
         </SectionHead>
         <ol className="grid gap-8 md:grid-cols-2 lg:grid-cols-4 lg:gap-0">
           {steps.map((s, i) => (
@@ -179,7 +171,7 @@ export default function PublicHomePage() {
                 {i + 1}
               </span>
               <h3 className="text-base font-semibold">{t(`steps.${s}.title`)}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{t(`steps.${s}.body`, lv)}</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">{t(`steps.${s}.body`)}</p>
             </li>
           ))}
         </ol>
@@ -193,7 +185,7 @@ export default function PublicHomePage() {
             <div>
               <IconTile><LineChart /></IconTile>
               <h3 className="text-base font-semibold">{t("capabilities.reports.title")}</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">{t("capabilities.reports.body", lv)}</p>
+              <p className="mt-1.5 text-sm text-muted-foreground">{t("capabilities.reports.body")}</p>
             </div>
             <Shot shot="individual" alt={t("shots.individual")} bare />
           </div>
