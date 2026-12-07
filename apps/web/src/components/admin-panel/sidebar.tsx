@@ -38,7 +38,7 @@ export function Sidebar() {
                 <div className="w-5.5 overflow-hidden">
                   <img
                     src={logoImage}
-                    alt="openldr"
+                    alt="Lab Workforce"
                     className="h-6 object-cover object-left logo"
                   />
                 </div>
@@ -48,7 +48,7 @@ export function Sidebar() {
               <div className="w-5.5 overflow-hidden">
                 <img
                   src={logoImage}
-                  alt="openldr"
+                  alt="Lab Workforce"
                   className="h-6 object-cover object-left logo"
                 />
               </div>

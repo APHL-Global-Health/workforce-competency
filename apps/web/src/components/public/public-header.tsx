@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/mode-toggle";
 import { useAuthStore } from "@/store/auth";
+import { BrandMark } from "@/components/brand-mark";
 import { publicPaths } from "./public-paths";
 
 export function PublicHeader() {
@@ -14,11 +15,8 @@ export function PublicHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/90 backdrop-blur">
       <div className="mx-auto flex h-15 max-w-[1160px] items-center gap-6 px-6">
-        <Link to={publicPaths.home} className="flex items-center gap-2.5 font-semibold whitespace-nowrap">
-          <span className="grid h-7 w-[34px] place-items-center rounded-[7px] bg-primary text-[11px] tracking-wide text-primary-foreground">
-            {t("brand.short")}
-          </span>
-          <span className="hidden xl:inline">{t("brand.name")}</span>
+        <Link to={publicPaths.home} aria-label={t("brand.name")}>
+          <BrandMark />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-4 text-sm whitespace-nowrap">
