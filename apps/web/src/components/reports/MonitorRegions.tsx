@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { MapPin } from 'lucide-react';
+import { appBase } from "@/lib/paths";
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || '/';
+const baseUrl = appBase;
 
 interface Props { regions: { id: number; name: string }[] }
 

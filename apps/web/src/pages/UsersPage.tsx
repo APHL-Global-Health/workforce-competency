@@ -58,9 +58,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { buildUserBody, type UserForm } from "@/lib/users/placement";
 import { api } from "@/lib/api";
 import { useAuthStore } from "@/store/auth";
+import { appBase } from "@/lib/paths";
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || "/";
+const baseUrl = appBase;
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 

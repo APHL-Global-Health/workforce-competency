@@ -1,25 +1,16 @@
-// Paths used by the public (signed-out) pages. BASE follows the router's base
-// (VITE_BASE_URL, e.g. "/wca/"), so links work under a subpath.
+// Paths used by the public website (landing page, docs, login). They follow
+// VITE_BASE_URL through siteBase, so links work under a subpath. The app
+// itself lives under appBase (/wca/).
 
-const BASE = import.meta.env.VITE_BASE_URL || "/";
+import { appBase, siteBase } from "@/lib/paths";
 
 export const publicPaths = {
-  home: BASE,
-  docs: `${BASE}docs`,
-  developers: `${BASE}docs?section=developers`,
-  login: `${BASE}login`,
+  home: siteBase,
+  docs: `${siteBase}docs`,
+  developers: `${siteBase}docs?section=developers`,
+  login: `${siteBase}login`,
+  app: appBase,
   // Not under /docs/: nginx's `try_files $uri/` would match a docs/ folder on a /docs refresh.
-  overviewPdf: `${BASE}files/wca-overview.pdf`,
-  asset: (file: string) => `${BASE}landing/${file}`,
+  overviewPdf: `${siteBase}files/wca-overview.pdf`,
+  asset: (file: string) => `${siteBase}landing/${file}`,
 };
-
-/** Signed-out visitors see these paths in the public shell; anything else shows the login page. */
-export function isPublicPath(pathname: string): boolean {
-  const p = pathname.endsWith("/") ? pathname : `${pathname}/`;
-  return p === BASE || p === `${BASE}docs/`;
-}
-
-/** The landing page itself (the base path, with or without its trailing slash). */
-export function isPublicHome(pathname: string): boolean {
-  return (pathname.endsWith("/") ? pathname : `${pathname}/`) === BASE;
-}

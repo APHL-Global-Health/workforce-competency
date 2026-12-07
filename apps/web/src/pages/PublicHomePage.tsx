@@ -15,16 +15,17 @@ import {
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { publicPaths } from "@/components/public/public-paths";
+import { useAuthStore } from "@/store/auth";
 
 // Public landing page for signed-out visitors (plans/2026-12-04-landing-page.md, layout from mockup A).
 
 type ShotKey = "national" | "survey" | "individual" | "reviews";
 
 const SHOTS: Record<ShotKey, { file: string; url: string }> = {
-  national: { file: "report-national.png", url: "/reports" },
-  survey: { file: "survey.png", url: "/" },
-  individual: { file: "report-individual.png", url: "/reports/users/…" },
-  reviews: { file: "reviews.png", url: "/reviews" },
+  national: { file: "report-national.png", url: "/wca/reports" },
+  survey: { file: "survey.png", url: "/wca/" },
+  individual: { file: "report-individual.png", url: "/wca/reports/users/…" },
+  reviews: { file: "reviews.png", url: "/wca/reviews" },
 };
 
 /** A screenshot in a light browser-window frame. */
@@ -73,12 +74,17 @@ const wrap = "mx-auto max-w-[1160px] px-6";
 
 function TryItPanel() {
   const { t } = useTranslation("landing");
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   return (
     <div>
       <h3 className="text-xl font-semibold">{t("cta.try.title")}</h3>
       <p className="mb-4.5 mt-2 text-muted-foreground">{t("cta.try.body")}</p>
       <Button asChild>
-        <Link to={publicPaths.login}>{t("cta.try.button")}</Link>
+        {isAuthenticated ? (
+          <Link to={publicPaths.app}>{t("openApp")}</Link>
+        ) : (
+          <Link to={publicPaths.login}>{t("cta.try.button")}</Link>
+        )}
       </Button>
     </div>
   );

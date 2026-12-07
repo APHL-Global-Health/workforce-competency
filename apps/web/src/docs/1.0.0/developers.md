@@ -36,7 +36,7 @@ The API reads its settings from environment variables (see `apps/api/src/config/
 
 ### Web build setting
 
-`VITE_BASE_URL` is a build-time setting for the web app. It is the path the app is served under (default `/`). Set it only if you serve the app under a subpath. The API address used by the browser is `VITE_API_URL` (the dev server and Docker build set it to a relative `/api/v1`).
+`VITE_BASE_URL` is a build-time setting for the web app. It is the path the site is served under (default `/`). Set it only if you serve the site under a subpath. The public website (landing page, `/docs`, `/login`) lives at that path and the application itself under `wca/` below it, so by default the app is at `/wca/`. Old links to app pages at the root (for example `/reports/...`) redirect to `/wca/...`. The API address used by the browser is `VITE_API_URL` (the dev server and Docker build set it to a relative `/api/v1`).
 
 ## Run it locally
 
@@ -44,7 +44,7 @@ The API reads its settings from environment variables (see `apps/api/src/config/
 pnpm dev
 ```
 
-This starts the API (default port 3000) and the web dev server at `http://localhost:5573`, which proxies `/api` to the API. You can also start them separately with `pnpm dev:api` and `pnpm dev:web`. Other useful scripts from the root `package.json`: `pnpm build`, `pnpm typecheck`, `pnpm lint`.
+This starts the API (default port 3000) and the web dev server at `http://localhost:5573` (website) and `http://localhost:5573/wca/` (app), which proxies `/api` to the API. You can also start them separately with `pnpm dev:api` and `pnpm dev:web`. Other useful scripts from the root `package.json`: `pnpm build`, `pnpm typecheck`, `pnpm lint`.
 
 On first start the API creates the database at `DB_PATH` and seeds the assessment catalogue and a built-in admin account.
 

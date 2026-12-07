@@ -6,9 +6,9 @@ import { publicPaths } from "@/components/public/public-paths";
 import { useAuthStore } from "@/store/auth";
 
 /**
- * Standalone /login (the landing header links here below md width). Once
- * signed in it sends the user to /, where the auth gate shows the app and the
- * forced password-change dialog if the server requires it.
+ * Standalone /login (the website's "Access the tool" button). Once signed in
+ * it sends the user into the app at /wca/, where the auth gate shows the app
+ * and the forced password-change dialog if the server requires it.
  */
 export default function LoginPage() {
   const { isLoading, isAuthenticated, checkAuth } = useAuthStore();
@@ -17,7 +17,7 @@ export default function LoginPage() {
     checkAuth();
   }, [checkAuth]);
 
-  if (isAuthenticated) return <Navigate to={publicPaths.home} replace />;
+  if (isAuthenticated) return <Navigate to={publicPaths.app} replace />;
   if (isLoading) return null;
   return <UserAuthPage />;
 }

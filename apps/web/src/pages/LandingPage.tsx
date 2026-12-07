@@ -1,33 +1,19 @@
-import { Suspense, lazy, useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 import { UserAuthPage } from '@/components/authentication/user-auth-page';
 import { ChangePasswordDialog } from '@/components/authentication/change-password-dialog';
 import MainPage from '@/pages/MainPage';
 import { cn } from '@/lib/utils';
 import { useAuthStore } from '@/store/auth';
-import { PublicShell } from '@/components/public/public-shell';
-import { isPublicHome, isPublicPath } from '@/components/public/public-paths';
 
-const PublicHomePage = lazy(() => import('@/pages/PublicHomePage'));
-
+// The app's sign-in gate, mounted at /wca/. Signed out, any /wca/... path
+// shows the login form in place (so deep links survive sign-in); signed in,
+// it shows the app. The public website at / is PublicLayout's job.
 function LandingPage() {
   const { isLoading, isAuthenticated, requirePasswordChange, checkAuth } = useAuthStore();
-  const { pathname } = useLocation();
 
   useEffect(() => {
     checkAuth();
   }, [checkAuth]);
-
-  // Signed out: / and /docs are public (landing page, docs); any other app
-  // path still shows the login form in place, as before.
-  if (!isLoading && !isAuthenticated && isPublicPath(pathname)) {
-    const isHome = isPublicHome(pathname);
-    return (
-      <PublicShell>
-        <Suspense fallback={null}>{isHome ? <PublicHomePage /> : <Outlet />}</Suspense>
-      </PublicShell>
-    );
-  }
 
   return (
     <div className={cn('flex flex-col min-h-[calc(100vh)] max-h-[calc(100vh)] w-full')}>

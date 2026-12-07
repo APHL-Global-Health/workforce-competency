@@ -3,10 +3,12 @@ import { useTranslation } from "react-i18next";
 
 import { Button } from "@/components/ui/button";
 import { ModeToggle } from "@/components/mode-toggle";
+import { useAuthStore } from "@/store/auth";
 import { publicPaths } from "./public-paths";
 
 export function PublicHeader() {
   const { t } = useTranslation("landing");
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const navLink = "text-muted-foreground transition-colors hover:text-foreground";
 
   return (
@@ -35,7 +37,12 @@ export function PublicHeader() {
         <div className="ml-auto flex items-center gap-2">
           <ModeToggle />
           <Button asChild size="sm">
-            <Link to={publicPaths.login}>{t("access")}</Link>
+            {/* Signed in: straight into the app at /wca/. Signed out: the login page. */}
+            {isAuthenticated ? (
+              <Link to={publicPaths.app}>{t("openApp")}</Link>
+            ) : (
+              <Link to={publicPaths.login}>{t("access")}</Link>
+            )}
           </Button>
         </div>
       </div>

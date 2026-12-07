@@ -8,7 +8,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { ContentLayout } from "@/components/admin-panel/content-layout";
 import { Badge } from "@/components/ui/badge";
 import { getDocsForVersion, type DocSection } from "@/docs";
-import { useAuthStore } from "@/store/auth";
 
 // Markdown renderers — mirror the reference UI: sectioned headings, hover
 // rows on tables, inline/block code pill styling, and blockquotes.
@@ -100,7 +99,8 @@ const mdComponents: Components = {
 
 const DOCS_VERSION = "1.0.0";
 
-function DocsPage() {
+/** variant "public": inside the website shell at /docs; "app": inside the app at /wca/docs. */
+function DocsPage({ variant = "app" }: { variant?: "public" | "app" }) {
   const [searchParams, setSearchParams] = useSearchParams();
   const [sections, setSections] = useState<DocSection[]>([]);
   const [docsVersion, setDocsVersion] = useState(DOCS_VERSION);
@@ -108,8 +108,8 @@ function DocsPage() {
     searchParams.get("section"),
   );
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
-  // Signed out, the docs render inside the public shell (60px header + border) instead of the app's.
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
+  // On the website the docs sit under the public header (60px + border) instead of the app's.
+  const inApp = variant === "app";
 
   useEffect(() => {
     const docs = getDocsForVersion(DOCS_VERSION);
@@ -136,7 +136,7 @@ function DocsPage() {
   }
 
   const body = (
-      <div className={`flex w-full ${isAuthenticated ? "h-[calc(100vh-26px-56px)]" : "h-[calc(100vh-61px)]"}`}>
+      <div className={`flex w-full ${inApp ? "h-[calc(100vh-26px-56px)]" : "h-[calc(100vh-61px)]"}`}>
         {/* ── Left: Table of Contents (collapsible) ────────────── */}
         <div
           className={`shrink-0 overflow-y-auto border-r border-border transition-[width] duration-200 ease-in-out ${
@@ -209,7 +209,7 @@ function DocsPage() {
       </div>
   );
 
-  return isAuthenticated ? (
+  return inApp ? (
     <ContentLayout nav={<h1 className="font-bold text-sm">Docs</h1>}>{body}</ContentLayout>
   ) : (
     body

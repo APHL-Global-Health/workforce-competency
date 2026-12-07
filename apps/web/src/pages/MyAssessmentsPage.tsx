@@ -19,9 +19,9 @@ import {
 import { api } from '@/lib/api';
 import { formatAvgLevel } from '@/lib/reports/maturity';
 import { useAuthStore } from '@/store/auth';
+import { appBase } from "@/lib/paths";
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || '/';
+const baseUrl = appBase;
 
 interface MyAssessment {
   id: number;
