@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { publicPaths } from "@/components/public/public-paths";
 import { useAuthStore } from "@/store/auth";
+import { getCurrentTheme } from "@/lib/theme";
 
 // Public landing page for signed-out visitors (plans/2026-12-04-landing-page.md, layout from mockup A).
 
@@ -29,8 +30,24 @@ const SHOTS: Record<ShotKey, { file: string; url: string }> = {
   reviews: { file: "reviews.png", url: "/wca/reviews" },
 };
 
-/** A screenshot in a light browser-window frame. */
+/** "light" or "dark", following the html class that the theme toggle sets. */
+function useTheme(): "light" | "dark" {
+  const [theme, setTheme] = React.useState(getCurrentTheme);
+  React.useEffect(() => {
+    const observer = new MutationObserver(() => setTheme(getCurrentTheme()));
+    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
+  return theme;
+}
+
+/**
+ * A screenshot in a browser-window frame. Each one has a light and a dark file
+ * (name.png, name-dark.png; made by scripts/landing-shots.mjs), picked to match the theme.
+ */
 function Shot({ shot, alt, bare, className }: { shot: ShotKey; alt: string; bare?: boolean; className?: string }) {
+  const theme = useTheme();
+  const file = theme === "dark" ? SHOTS[shot].file.replace(/\.png$/, "-dark.png") : SHOTS[shot].file;
   return (
     <div className={cn("overflow-hidden rounded-xl border border-border bg-background shadow-[0_20px_50px_-20px_rgba(0,0,0,0.25)]", className)}>
       {!bare && (
@@ -41,9 +58,9 @@ function Shot({ shot, alt, bare, className }: { shot: ShotKey; alt: string; bare
           <span className="ml-2.5 text-[11px] text-muted-foreground">{SHOTS[shot].url}</span>
         </div>
       )}
-      {/* key: a fresh <img> per shot. Changing src on an already-evaluated lazy <img> leaves the old
+      {/* key: a fresh <img> per file. Changing src on an already-evaluated lazy <img> leaves the old
           picture up and never fetches the new file (gallery tabs showed the wrong shot). */}
-      <img key={shot} src={publicPaths.asset(SHOTS[shot].file)} alt={alt} loading="lazy" className="block h-auto w-full" />
+      <img key={file} src={publicPaths.asset(file)} alt={alt} loading="lazy" className="block h-auto w-full" />
     </div>
   );
 }
