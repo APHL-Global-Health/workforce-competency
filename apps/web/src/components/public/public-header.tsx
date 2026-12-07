@@ -37,12 +37,8 @@ export function PublicHeader() {
         <div className="ml-auto flex items-center gap-2">
           <ModeToggle />
           <Button asChild size="sm">
-            {/* Signed in: straight into the app at /wca/. Signed out: the login page. */}
-            {isAuthenticated ? (
-              <Link to={publicPaths.app}>{t("openApp")}</Link>
-            ) : (
-              <Link to={publicPaths.login}>{t("access")}</Link>
-            )}
+            {/* Always /wca/: signed out it shows the login form there, signed in the app. */}
+            <Link to={publicPaths.app}>{isAuthenticated ? t("openApp") : t("access")}</Link>
           </Button>
         </div>
       </div>

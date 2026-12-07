@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 
 // Demo logins for the public demo deployment (labworkforce.online), shown in plain text under the
-// /login form. They are only rendered on that host, so every other install keeps a normal login page.
+// login form (at /wca/ when signed out). They are only rendered on that host, so every other install keeps a normal login page.
 // Remove after the ASLM demo (plans/2026-12-07-landing-upstream-pr.md).
 
 const DEMO_HOSTS = ["labworkforce.online", "www.labworkforce.online"];

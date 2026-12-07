@@ -80,11 +80,7 @@ function TryItPanel() {
       <h3 className="text-xl font-semibold">{t("cta.try.title")}</h3>
       <p className="mb-4.5 mt-2 text-muted-foreground">{t("cta.try.body")}</p>
       <Button asChild>
-        {isAuthenticated ? (
-          <Link to={publicPaths.app}>{t("openApp")}</Link>
-        ) : (
-          <Link to={publicPaths.login}>{t("cta.try.button")}</Link>
-        )}
+        <Link to={publicPaths.app}>{isAuthenticated ? t("openApp") : t("cta.try.button")}</Link>
       </Button>
     </div>
   );

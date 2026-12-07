@@ -29,7 +29,7 @@ export function UserAuthPage() {
           className="self-start mt-6 inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" />
-          {t("landing:brand.name")}
+          {t("landing:backToWebsite")}
         </Link>
         <div className="lg:p-8 flex flex-1 mx-auto w-full flex-col justify-center space-y-6 sm:w-87.5">
           <div className="flex flex-col space-y-2 text-center">

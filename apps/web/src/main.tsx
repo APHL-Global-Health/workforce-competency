@@ -30,7 +30,6 @@ const AssessmentsPage = React.lazy(() => import("@/pages/AssessmentsPage"));
 const UsersPage = React.lazy(() => import("@/pages/UsersPage"));
 const SetupPage = React.lazy(() => import("@/pages/SetupPage"));
 const DocsPage = React.lazy(() => import("@/pages/DocsPage"));
-const LoginPage = React.lazy(() => import("@/pages/LoginPage"));
 const PublicHomePage = React.lazy(() => import("@/pages/PublicHomePage"));
 
 const queryClient = new QueryClient();
@@ -66,7 +65,9 @@ const router = createBrowserRouter([
       { path: `${siteBase}docs`, element: <DocsPage variant="public" /> },
     ],
   },
-  { path: `${siteBase}login`, element: <LoginPage />, errorElement: <ErrorPage /> },
+  // Signing in happens at /wca/ itself (the login form shows there when signed
+  // out), so the address is the same before and after. /login stays as a redirect.
+  { path: `${siteBase}login`, element: <Navigate to={appBase} replace /> },
   ...LEGACY_APP_PATHS.flatMap((p) => [
     { path: `${siteBase}${p}`, element: <LegacyAppRedirect /> },
     { path: `${siteBase}${p}/*`, element: <LegacyAppRedirect /> },
