@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 
 import { publicPaths } from "./public-paths";
@@ -24,17 +23,6 @@ export function PublicFooter() {
             </a>
           </p>
         </div>
-        <nav className="flex flex-wrap gap-5">
-          <Link to={publicPaths.docs} className="hover:underline">
-            {t("nav.docs")}
-          </Link>
-          <Link to={publicPaths.developers} className="hover:underline">
-            {t("nav.developers")}
-          </Link>
-          <a href={publicPaths.overviewPdf} download className="hover:underline">
-            {t("nav.overviewPdf")}
-          </a>
-        </nav>
       </div>
     </footer>
   );
