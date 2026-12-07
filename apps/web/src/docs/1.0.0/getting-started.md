@@ -1,6 +1,6 @@
 # Getting Started
 
-Welcome to **LabWorkforce** — a tool for running competency assessments across your lab workforce, reviewing completed submissions, and producing reports that roll up from individuals to regions.
+Welcome to the **Workforce Competency Assessment Tool (WCA)**, for running competency assessments across your lab workforce, reviewing completed submissions, and producing reports that roll up from individuals to regions.
 
 ## What it does
 
