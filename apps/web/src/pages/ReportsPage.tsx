@@ -21,9 +21,9 @@ import {
   useIndividualReport,
 } from '@/hooks/reports/useReportQueries';
 import type { ReportLevel } from '@/types/reports';
+import { appBase } from "@/lib/paths";
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || '/';
+const baseUrl = appBase;
 
 function ReportsPage() {
   const params = useParams();

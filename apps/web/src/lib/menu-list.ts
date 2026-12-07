@@ -9,6 +9,7 @@ import {
   ListChecks,
   Settings2,
 } from "lucide-react";
+import { appBase } from "@/lib/paths";
 
 type Submenu = {
   href: string;
@@ -32,8 +33,7 @@ type Group = {
   menus: Menu[];
 };
 
-const ENV = import.meta.env;
-const baseUrl = ENV.VITE_BASE_URL || "/";
+const baseUrl = appBase;
 
 export type Role = "admin" | "staff" | "monitor" | null;
 
