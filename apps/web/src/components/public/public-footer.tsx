@@ -11,33 +11,30 @@ export function PublicFooter() {
   const logo = "h-11 w-auto object-contain dark:rounded-md dark:bg-white dark:px-2 dark:py-1";
 
   return (
-    <footer className="mt-20 border-t border-border py-10 text-[13px]">
-      <div className="mx-auto max-w-[1160px] px-6">
-        <div className="flex flex-wrap items-center gap-7">
+    <footer className="mt-20 border-t border-border py-8 text-[13px]">
+      <div className="mx-auto flex max-w-[1160px] flex-wrap items-center justify-between gap-x-10 gap-y-5 px-6">
+        {/* Who runs it and how to reach them. */}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <img src={publicPaths.asset("logo-aphl.png")} alt={t("footer.logos.aphl")} className={logo} />
-        </div>
-        <div className="mt-6 grid gap-10 md:grid-cols-[1.4fr_1fr]">
-          <div>
-            <p className="max-w-[70ch] text-xs text-muted-foreground">{t("footer.ack")}</p>
-            <p className="mt-3 text-muted-foreground">
-              {t("footer.contact")} ·{" "}
-              <a href={`mailto:${CONTACT_EMAIL}`} className="underline underline-offset-2 hover:text-foreground">
-                {CONTACT_EMAIL}
-              </a>
-            </p>
-          </div>
-          <div className="flex gap-5 md:justify-end">
-            <Link to={publicPaths.docs} className="hover:underline">
-              {t("nav.docs")}
-            </Link>
-            <Link to={publicPaths.developers} className="hover:underline">
-              {t("nav.developers")}
-            </Link>
-            <a href={publicPaths.overviewPdf} download className="hover:underline">
-              {t("nav.overviewPdf")}
+          <p className="text-muted-foreground">
+            {t("footer.contact")}
+            <br />
+            <a href={`mailto:${CONTACT_EMAIL}`} className="text-foreground underline-offset-2 hover:underline">
+              {CONTACT_EMAIL}
             </a>
-          </div>
+          </p>
         </div>
+        <nav className="flex flex-wrap gap-5">
+          <Link to={publicPaths.docs} className="hover:underline">
+            {t("nav.docs")}
+          </Link>
+          <Link to={publicPaths.developers} className="hover:underline">
+            {t("nav.developers")}
+          </Link>
+          <a href={publicPaths.overviewPdf} download className="hover:underline">
+            {t("nav.overviewPdf")}
+          </a>
+        </nav>
       </div>
     </footer>
   );

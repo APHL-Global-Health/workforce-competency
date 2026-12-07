@@ -2,14 +2,14 @@
   "brand": {
     "name": "Workforce Competency Assessment"
   },
-  "nav": {
+  "nav": {
     "docs": "Docs",
     "tool": "Tool",
     "github": "GitHub",
     "developers": "Developer guide",
     "overviewPdf": "Overview PDF",
     "home": "Home"
-  },
+  },
   "openApp": "Open the app",
   "website": "Website",
   "backToWebsite": "Back to the website",
@@ -18,8 +18,8 @@
     "eyebrow": "Laboratory workforce competencies",
     "title": "Workforce Competency Assessment",
     "lede": "Find the gaps in your laboratory workforce's knowledge, skills and abilities, and plan the training that closes them, from a single facility up to the whole country.",
-    "readDocs": "Read the docs",
-    "downloadPdf": "Download the overview (PDF)"
+    "tryOnline": "Try online",
+    "readDocs": "Read the docs"
   },
   "stats": {
     "domains": "assessment domains",
@@ -84,17 +84,35 @@
     "general": {
       "title": "General",
       "note": "Skills every laboratory professional needs",
-      "domains": ["Quality Management System", "Workforce Training", "Emergency Management & Response", "Communication", "Security", "Management & Leadership", "Ethics"]
+      "domains": [
+        "Quality Management System",
+        "Workforce Training",
+        "Emergency Management & Response",
+        "Communication",
+        "Security",
+        "Management & Leadership",
+        "Ethics"
+      ]
     },
     "crosscutting": {
       "title": "Cross-cutting technical",
       "note": "Shared technical practice across sections",
-      "domains": ["General Laboratory Practice", "Safety", "Surveillance", "Informatics"]
+      "domains": [
+        "General Laboratory Practice",
+        "Safety",
+        "Surveillance",
+        "Informatics"
+      ]
     },
     "specialized": {
       "title": "Specialized",
       "note": "Discipline-specific competencies",
-      "domains": ["Microbiology", "Chemistry", "Bioinformatics", "Research"]
+      "domains": [
+        "Microbiology",
+        "Chemistry",
+        "Bioinformatics",
+        "Research"
+      ]
     }
   },
   "objectives": {
@@ -114,17 +132,6 @@
     "reviews": "Reviews",
     "national": "National report"
   },
-  "cta": {
-    "try": {
-      "title": "Try out the tool",
-      "body": "Sign in with one of the demo logins listed on the sign-in page. Data there is for testing only.",
-      "button": "Try the tool"
-    },
-    "setup": {
-      "title": "Setting it up for your country?",
-      "body": "The docs cover setup, roles, reviews and reports, plus a developer guide for installation."
-    }
-  },
   "demo": {
     "title": "Demo logins",
     "use": "Use",
@@ -136,7 +143,6 @@
     }
   },
   "footer": {
-    "ack": "This project was 100% funded with federal funds, supported by Cooperative Agreement #NU2HGH000080 from the US Centers for Disease Control and Prevention (CDC). Its contents are solely the responsibility of the authors and do not necessarily represent the official views of CDC.",
     "contact": "Questions? Contact APHL Global Health",
     "logos": {
       "aphl": "APHL"

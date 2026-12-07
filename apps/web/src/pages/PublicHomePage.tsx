@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
+  BookOpen,
   Check,
   CheckSquare,
   Download,
@@ -72,22 +73,9 @@ function IconTile({ children }: { children: React.ReactNode }) {
 const card = "rounded-xl border border-border bg-card p-5.5";
 const wrap = "mx-auto max-w-[1160px] px-6";
 
-function TryItPanel() {
-  const { t } = useTranslation("landing");
-  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
-  return (
-    <div>
-      <h3 className="text-xl font-semibold">{t("cta.try.title")}</h3>
-      <p className="mb-4.5 mt-2 text-muted-foreground">{t("cta.try.body")}</p>
-      <Button asChild>
-        <Link to={publicPaths.app}>{isAuthenticated ? t("openApp") : t("cta.try.button")}</Link>
-      </Button>
-    </div>
-  );
-}
-
 export default function PublicHomePage() {
   const { t } = useTranslation("landing");
+  const isAuthenticated = useAuthStore((s) => s.isAuthenticated);
   const { hash } = useLocation();
   const [gallery, setGallery] = React.useState<ShotKey>("survey");
 
@@ -122,15 +110,16 @@ export default function PublicHomePage() {
             <h1 className="mt-3 text-4xl font-semibold leading-[1.08] tracking-tight md:text-[46px]">{t("hero.title")}</h1>
             <p className="mt-4.5 max-w-[46ch] text-[17px] text-muted-foreground">{t("hero.lede")}</p>
             <div className="mt-7 flex flex-wrap gap-2.5">
+              {/* Same pair as the OpenLDR site: into the tool, and the docs. */}
               <Button asChild size="lg">
-                <Link to={publicPaths.docs}>
-                  {t("hero.readDocs")} <ArrowRight />
+                <Link to={publicPaths.app}>
+                  {isAuthenticated ? t("openApp") : t("hero.tryOnline")} <ArrowRight />
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline">
-                <a href={publicPaths.overviewPdf} download>
-                  <Download /> {t("hero.downloadPdf")}
-                </a>
+                <Link to={publicPaths.docs}>
+                  <BookOpen /> {t("hero.readDocs")}
+                </Link>
               </Button>
             </div>
           </div>
@@ -276,24 +265,6 @@ export default function PublicHomePage() {
         </div>
       </section>
 
-      {/* Closing CTA band */}
-      <section className={cn(wrap, "mt-24")}>
-        <div className="grid gap-8 rounded-2xl border border-border bg-card p-10 md:grid-cols-2">
-          <TryItPanel />
-          <div>
-            <h3 className="text-xl font-semibold">{t("cta.setup.title")}</h3>
-            <p className="mb-4.5 mt-2 text-muted-foreground">{t("cta.setup.body")}</p>
-            <div className="flex flex-wrap gap-2.5">
-              <Button asChild variant="secondary">
-                <Link to={publicPaths.docs}>{t("hero.readDocs")}</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link to={publicPaths.developers}>{t("nav.developers")}</Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
