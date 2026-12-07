@@ -6,8 +6,8 @@ import { PublicShell } from "./public-shell";
 
 /**
  * Route element for the public website (/ and /docs). Shown to everyone,
- * signed in or not; it only checks the session so the header can offer
- * "Open the app" instead of "Access the tool".
+ * signed in or not; it only checks the session so the landing page can
+ * offer "Open the app" instead of "Try the tool".
  */
 export function PublicLayout() {
   const checkAuth = useAuthStore((s) => s.checkAuth);

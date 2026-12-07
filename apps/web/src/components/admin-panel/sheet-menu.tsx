@@ -27,11 +27,11 @@ export function SheetMenu() {
             <div className="w-5.5 overflow-hidden">
               <img
                 src={logoImage}
-                alt="labworkforce"
+                alt="Workforce Competency Assessment"
                 className="h-6 object-cover object-left"
               />
             </div>
-            <div className="ml-5 mt-0.5">Laboratory Competency</div>
+            <div className="ml-3 mt-0.5 text-[13px] font-medium whitespace-nowrap">Workforce Competency Assessment</div>
           </div>
         </SheetHeader>
         {/* `flex-1 min-h-0` — claim the remaining vertical space after the

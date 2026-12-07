@@ -1,7 +1,7 @@
 {
   "brand": {
-    "name": "Laboratory Competency",
-    "tagline": "Workforce Competency Assessment Tool"
+    "name": "Workforce Competency Assessment",
+    "tagline": "For laboratory workforces"
   },
   "nav": {
     "docs": "Docs",
@@ -16,8 +16,8 @@
   "backToWebsite": "Back to the website",
   "theme": "Switch theme",
   "hero": {
-    "eyebrow": "Workforce Competency Assessment Tool",
-    "title": "Laboratory Competency",
+    "eyebrow": "Laboratory workforce competencies",
+    "title": "Workforce Competency Assessment",
     "lede": "Find the gaps in your laboratory workforce's knowledge, skills and abilities, and plan the training that closes them, from a single facility up to the whole country.",
     "readDocs": "Read the docs",
     "downloadPdf": "Download the overview (PDF)"
@@ -31,7 +31,7 @@
   "about": {
     "eyebrow": "How it works",
     "title": "From self-assessment to a national picture",
-    "body": "The Laboratory Workforce Competencies Assessment Tool is an online assessment for laboratory and informatics personnel. Staff rate themselves against a structured competency framework; supervisors review the results; managers see where the gaps are, by facility, district, region and nationally, so training goes where it is needed most."
+    "body": "Workforce Competency Assessment (WCA) is an online assessment for laboratory and informatics personnel. Staff rate themselves against a structured competency framework; supervisors review the results; managers see where the gaps are, by facility, district, region and nationally, so training goes where it is needed most."
   },
   "steps": {
     "setup": {
