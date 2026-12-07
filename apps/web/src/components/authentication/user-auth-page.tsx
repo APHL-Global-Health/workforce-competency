@@ -15,8 +15,10 @@ export function UserAuthPage() {
   const useLogin = (l: DemoLogin) => setPrefill({ login: l.username, password: l.password });
 
   return (
-    <div className="container min-h-[calc(100vh)] max-h-[calc(100vh)] relative w-full h-full flex-col justify-center md:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
-      <div className="relative hidden h-full justify-center items-center flex-col bg-muted overflow-hidden p-10 border-r lg:flex">
+    <div className="container relative h-screen w-full overflow-y-auto lg:grid lg:max-w-none lg:grid-cols-2 lg:px-0">
+      {/* The page scrolls itself (the body does not), so a short window never cuts the form off. */}
+      {/* Stays in view while the form side scrolls. */}
+      <div className="relative hidden flex-col items-center justify-center overflow-hidden border-r bg-muted p-10 lg:sticky lg:top-0 lg:flex lg:h-screen">
         <div className="absolute w-full h-full  top-0 left-0  bg-white">
           <Squares
             direction="diagonal"
@@ -29,14 +31,13 @@ export function UserAuthPage() {
         {/* Large screens: demo logins on a frosted card over the squares, away from the form. */}
         <DemoLogins variant="card" onUse={useLogin} className="relative z-10" />
       </div>
-      <div className="items-center justify-center flex min-h-screen h-full w-full max-w-lg mx-auto flex-col space-y-6 px-6 sm:px-8">
-        <div className="lg:p-8 flex flex-1 mx-auto w-full flex-col justify-center space-y-6 sm:w-87.5">
+      <div className="mx-auto flex min-h-screen w-full max-w-lg flex-col px-6 py-10 sm:px-8">
+        {/* my-auto centres the form when there is room and lets it scroll when there is not. */}
+        <div className="mx-auto my-auto flex w-full flex-col space-y-6 sm:w-87.5">
           {/* Says which product you are signing in to. */}
-          <p className="text-center text-lg text-muted-foreground sm:whitespace-nowrap">{t("common:app.name")}</p>
           <div className="flex flex-col space-y-2 text-center">
-            <h1 className="text-2xl font-semibold tracking-tight">
-              {t("app:authentication.welcome")}
-            </h1>
+            <p className="text-balance text-3xl font-bold tracking-tight">{t("common:app.name")}</p>
+            <h1 className="text-lg text-muted-foreground">{t("app:authentication.welcome")}</h1>
           </div>
           <UserAuthForm prefill={prefill} />
           {/* Phones and tablets: a closed "Demo logins" section under the button. */}
